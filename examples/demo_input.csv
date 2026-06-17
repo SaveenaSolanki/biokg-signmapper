@@ -1,0 +1,9 @@
+source,target,relation
+EGFR,GRB2,binds
+BRAF,MEK,phosphorylates
+TP53,MDM2,inhibits
+IL6,STAT3,activates
+AKT1,GSK3B,phosphorylates
+TNF,NFKB,stimulates
+PTEN,PI3K,blocks
+SRC,FAK,unknown_interaction

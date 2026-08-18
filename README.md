@@ -1,9 +1,24 @@
-# BioKG SignMapper
+<div align="center">
 
-> Standardize biological knowledge-graph relation signs.
+# 🕸️ biokg-signmapper
+
+**Standardize biological knowledge-graph relation signs.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38bdf8)](https://www.python.org/)
+[![Tests](https://github.com/SaveenaSolanki/biokg-signmapper/actions/workflows/tests.yml/badge.svg)](https://github.com/SaveenaSolanki/biokg-signmapper/actions/workflows/tests.yml)
+[![Last Commit](https://img.shields.io/github/last-commit/SaveenaSolanki/biokg-signmapper)](https://github.com/SaveenaSolanki/biokg-signmapper)
+[![Repo Size](https://img.shields.io/github/repo-size/SaveenaSolanki/biokg-signmapper)](https://github.com/SaveenaSolanki/biokg-signmapper)
+[![Part of CompBio Toolkit Suite](https://img.shields.io/badge/CompBio%20Toolkit%20Suite-Core%20Tool-8b5cf6)](https://github.com/SaveenaSolanki/compbio-toolkit-suite)
+
+</div>
+
+---
+
+## Overview
 
 Map raw relation strings (e.g., `"activates"`, `"phosphorylates"`, `"downregulates"`)
-to a small set of **controlled signs**:
+to a small set of **controlled signs** for consistent knowledge-graph modeling:
 
 | Sign          | Description                        |
 |---------------|------------------------------------|
@@ -16,13 +31,16 @@ to a small set of **controlled signs**:
 
 ## Installation
 
+Requires **Python ≥ 3.10**.
+
 ```bash
-pip install -e .
-# or with dev dependencies:
+# From source (recommended for now)
+git clone https://github.com/SaveenaSolanki/biokg-signmapper.git
+cd biokg-signmapper
 pip install -e ".[dev]"
 ```
 
-Requires **Python ≥ 3.10**.
+> PyPI release is planned. For now, install from source.
 
 ## Quick Start
 
@@ -36,7 +54,7 @@ biokg-sign map examples/demo_input.csv --out mapped.csv --summary-out report.jso
 
 ### Input CSV format
 
-Must contain three columns (customizable via `--source-col`, `--target-col`, `--relation-col`):
+Three columns by default (customizable via `--source-col`, `--target-col`, `--relation-col`):
 
 ```csv
 source,target,relation
@@ -47,7 +65,7 @@ TP53,MDM2,inhibits
 
 ### Output
 
-- `--out mapped.csv` — Input rows plus a `sign` column with the controlled sign.
+- `--out mapped.csv` — input rows plus a `sign` column with the controlled sign.
 - `--summary-out report.json` — JSON distribution of mapped signs.
 
 ## Python API
@@ -74,17 +92,6 @@ custom = {"my_custom_rel": "activation", "binds": "inhibition"}
 sign = map_sign("binds", custom_mapping=custom)  # → "inhibition"
 ```
 
-## Non-Sensitive Data Statement
-
-This tool operates on user-supplied knowledge-graph edge tables. It does **not**:
-- Connect to external networks or services.
-- Collect, transmit, or store any user data.
-- Require API keys, credentials, or network access.
-- Contain any embedded training data, PHI, PII, or sensitive biological data.
-
-All processing is local and deterministic. The default relation dictionary is a
-curated list of common verbs and does not contain personal or sensitive information.
-
 ## Development
 
 ```bash
@@ -95,10 +102,13 @@ pytest
 ruff check src/ tests/
 ```
 
-## Non-Sensitive Data Statement
+## Data & Privacy
 
-This repository contains generic utility code and toy/public-data examples only. It does not include unpublished datasets, internal lab data, trained models, manuscript-specific results, or confidential project assets.
+This tool operates on user-supplied knowledge-graph edge tables. It does **not** connect
+to external networks, collect or transmit user data, or require API keys. All processing
+is local and deterministic. The default relation dictionary is a curated list of common
+verbs and contains no personal or sensitive information.
 
 ## License
 
-MIT
+[MIT](LICENSE) — part of the [CompBio Toolkit Suite](https://github.com/SaveenaSolanki/compbio-toolkit-suite).
